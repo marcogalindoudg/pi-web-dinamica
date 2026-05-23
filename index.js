@@ -10,8 +10,8 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.json());
 
 mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log(' Base de datos conectada con éxito en la nube'))
-  .catch(err => console.error('❌ Error al conectar a la base de datos:', err));
+  .then(() => console.log('Base de datos conectada con éxito en la nube'))
+  .catch(err => console.error('Error al conectar a la base de datos:', err));
 
 const TenisSchema = new mongoose.Schema({
   modelo: { type: String, required: true },
@@ -25,12 +25,11 @@ const Tenis = mongoose.model('Tenis', TenisSchema);
 app.get('/', async (req, res) => {
   try {
     const catalogo = await Tenis.find();
-    
     const guardado = req.query.guardado || '';
 
     let filasTabla = '';
     if (catalogo.length === 0) {
-      filasTabla = `<tr><td colspan="4" style="text-align:center; color:#94a3b8; padding: 30px;">No hay registros en el catálogo. ¡Agrega el primero!</td></tr>`;
+      filasTabla = `<tr><td colspan="4" style="text-align:center; color:#94a3b8; padding: 30px;">No hay registros en el catálogo. Agrega el primero.</td></tr>`;
     } else {
       catalogo.forEach(item => {
         filasTabla += `
@@ -54,7 +53,6 @@ app.get('/', async (req, res) => {
       <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
         
-        /* Fondo llamativo estilo Sneaker Store Premium */
         body { 
           background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #7c3aed 100%);
           background-attachment: fixed;
@@ -73,7 +71,6 @@ app.get('/', async (req, res) => {
           box-shadow: 0 20px 40px rgba(0,0,0,0.3); 
         }
 
-        /* Encabezado Estilizado */
         .header-box {
           text-align: center;
           margin-bottom: 40px;
@@ -103,7 +100,6 @@ app.get('/', async (req, res) => {
         .grid { display: grid; grid-template-columns: 1fr; gap: 35px; }
         @media (min-width: 768px) { .grid { grid-template-columns: 1fr 1.3fr; } }
 
-        /* Tarjetas con efectos de luz */
         .card { 
           background: #ffffff; 
           padding: 25px; 
@@ -122,7 +118,6 @@ app.get('/', async (req, res) => {
         
         h2 { font-size: 20px; color: #1e293b; margin-bottom: 20px; font-weight: 700; }
 
-        /* Inputs estilizados */
         .form-group { margin-bottom: 18px; }
         label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; }
         input[type="text"], input[type="number"] { 
@@ -141,7 +136,6 @@ app.get('/', async (req, res) => {
           outline: none;
         }
 
-        /* Botón con degradado animado */
         button { 
           width: 100%; 
           background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); 
@@ -161,14 +155,12 @@ app.get('/', async (req, res) => {
           box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3);
         }
 
-        /* Tabla estilizada tipo Dashboard */
         .table-container { width: 100%; overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; font-size: 14px; }
         th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #e2e8f0; }
         th { background-color: #0f172a; color: white; font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.5px; }
         tr:hover { background-color: #f8fafc; }
         
-        /* Efecto Glow en filas cargadas */
         tr:first-child td { background-color: rgba(243, 244, 246, 0.5); }
 
         .badge { 
@@ -182,16 +174,26 @@ app.get('/', async (req, res) => {
           box-shadow: 0 2px 5px rgba(22, 101, 52, 0.1);
         }
 
-        /* Recursos externos estilizados */
         .resources-box { margin-top: 40px; padding: 25px; background: #f8fafc; border-radius: 14px; border: 1px solid #e2e8f0; text-align: center; }
         .resources-title { font-size: 16px; font-weight: 700; color: #334155; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; }
         .btn-container { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
         .res-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: bold; color: white; transition: transform 0.2s; }
         .res-btn:hover { transform: translateY(-2px); }
 
+        .academic-signature {
+          margin-top: 30px;
+          padding: 20px;
+          background: #f1f5f9;
+          border-radius: 10px;
+          border: 1px dashed #cbd5e1;
+          text-align: center;
+          font-size: 14px;
+          color: #334155;
+          line-height: 1.8;
+        }
+
         .footer { margin-top: 35px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 20px; line-height: 1.6; }
 
-        /* LETRERO FLOTANTE ANIMADO (Toast Notification) */
         .toast {
           position: fixed;
           top: -100px;
@@ -218,20 +220,20 @@ app.get('/', async (req, res) => {
     <body>
 
       <div id="successToast" class="toast">
-        <span>✅ ¡Registro de "<strong>${guardado}</strong>" guardado con éxito en MongoDB Atlas!</span>
+        <span>Confirmacion: El registro de "<strong>${guardado}</strong>" se ha guardado con exito en MongoDB Atlas.</span>
         <span class="toast-close" onclick="closeToast()">×</span>
       </div>
 
       <div class="container">
         <div class="header-box">
-          <span class="badge-live">● Render • Live</span>
-          <h1>👟 Sistema de Catálogo Comercial</h1>
-          <p class="subtitle">Proyecto Integrador Final - Catálogo Dinámico Responsivo</p>
+          <span class="badge-live">Render Live</span>
+          <h1>Sistema de Catalogo Comercial</h1>
+          <p class="subtitle">Proyecto Integrador Final - Catalogo Dinamico Responsivo</p>
         </div>
         
         <div class="grid">
           <div class="card card-form">
-            <h2>Registrar Nuevo Artículo</h2>
+            <h2>Registrar Nuevo Articulo</h2>
             <form action="/agregar" method="POST">
               <div class="form-group">
                 <label for="modelo">Modelo / Silueta</label>
@@ -270,23 +272,29 @@ app.get('/', async (req, res) => {
         </div>
 
         <div class="resources-box">
-          <div class="resources-title">📁 Recursos Externos y Documentación del Proyecto</div>
+          <div class="resources-title">Recursos Externos and Documentacion del Proyecto</div>
           <div class="btn-container">
             <a href="https://www.youtube.com/watch?v=rQqOXwXvfHQ" target="_blank" class="res-btn" style="background: #ef4444;">
-               Video: Introducción a MongoDB Atlas
+              Video: Introduccion a MongoDB Atlas
             </a>
             <a href="https://render.com/docs" target="_blank" class="res-btn" style="background: #0f172a;">
-               Documentación de Render Cloud
+              Documentacion de Render Cloud
             </a>
             <a href="https://nodejs.org/es/docs/" target="_blank" class="res-btn" style="background: #16a34a;">
-               Guía Oficial de Node.js
+              Guia Oficial de Node.js
             </a>
           </div>
         </div>
 
+        <div class="academic-signature">
+          <p><strong>PI. Aplicación web dinámica en un servicio de la nube</strong></p>
+          <p>Alumno: Marco Galindo</p>
+          <p>Asesor: Miguel Garate</p>
+        </div>
+
         <div class="footer">
           <p><strong>Infraestructura Multi-Cloud:</strong> Servidor de Aplicaciones en Render Cloud interconectado con Persistencia de Datos en MongoDB Atlas.</p>
-          <p>Diseño premium completamente optimizado para visualización responsiva móvil y de escritorio.</p>
+          <p>Diseno premium completamente optimizado para visualizacion responsiva movil y de escritorio.</p>
         </div>
       </div>
 
@@ -294,12 +302,10 @@ app.get('/', async (req, res) => {
         const urlParams = new URLSearchParams(window.location.search);
         const guardadoVal = urlParams.get('guardado');
         
-        // Si el parámetro 'guardado' existe en la URL, mostrar el letrero animado
         if (guardadoVal) {
           const toast = document.getElementById('successToast');
           toast.classList.add('show');
           
-          // Se esconde automáticamente después de 4 segundos
           setTimeout(() => {
             closeToast();
           }, 4000);
@@ -308,7 +314,6 @@ app.get('/', async (req, res) => {
         function closeToast() {
           const toast = document.getElementById('successToast');
           toast.classList.remove('show');
-          // Limpia la URL para evitar que se repita la animación si vuelven a recargar manualmente
           window.history.replaceState({}, document.title, "/");
         }
       </script>
