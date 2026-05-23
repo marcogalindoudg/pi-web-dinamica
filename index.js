@@ -10,7 +10,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.json());
 
 mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log('🚀 Base de datos conectada con éxito en la nube'))
+  .then(() => console.log(' Base de datos conectada con éxito en la nube'))
   .catch(err => console.error('❌ Error al conectar a la base de datos:', err));
 
 const TenisSchema = new mongoose.Schema({
@@ -273,13 +273,13 @@ app.get('/', async (req, res) => {
           <div class="resources-title">📁 Recursos Externos y Documentación del Proyecto</div>
           <div class="btn-container">
             <a href="https://www.youtube.com/watch?v=rQqOXwXvfHQ" target="_blank" class="res-btn" style="background: #ef4444;">
-              🎥 Video: Introducción a MongoDB Atlas
+               Video: Introducción a MongoDB Atlas
             </a>
             <a href="https://render.com/docs" target="_blank" class="res-btn" style="background: #0f172a;">
-              🚀 Documentación de Render Cloud
+               Documentación de Render Cloud
             </a>
             <a href="https://nodejs.org/es/docs/" target="_blank" class="res-btn" style="background: #16a34a;">
-              🟢 Guía Oficial de Node.js
+               Guía Oficial de Node.js
             </a>
           </div>
         </div>
